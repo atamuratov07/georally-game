@@ -49,6 +49,8 @@ georally-game/
 |       |-- sw/
 |       |   `-- sw.ts                   # service worker: precache, locale shells, tile and glyph caches, see pwa.md
 |       |-- vite/
+|       |   |-- pages.ts                # writes pages/<lang>/<path>.html and sitemap.xml from page-meta.json,
+|       |   |                           # see page-meta.md
 |       |   |-- precompress.ts          # writes a .gz next to every compressible build output
 |       |   `-- regionMap.ts            # serves virtual:region-map: region outlines projected at bundle time,
 |       |                               # together and each continent alone
@@ -58,7 +60,7 @@ georally-game/
 |       |   |-- manifest.webmanifest
 |       |   |-- icon-*.png, apple-touch-icon.png, favicon-*.png
 |       |   |-- robots.txt
-|       |   |-- sitemap.xml
+|       |   |-- og-<lang>.png, og/      # link preview images: the home page's, and one per page and language
 |       |   |-- flags/                  # one SVG per country, written by pnpm build:flags
 |       |   `-- map/                    # checked-in vector tiles and fonts
 |       `-- src/
@@ -72,7 +74,9 @@ georally-game/
 |           |   |                       # (a fixed 720x540 replica of the desktop game built from the
 |           |   |                       # real widgets and scaled to fit; country names copied from the
 |           |   |                       # catalog in demoNames.ts so the home page doesn't load it)
-|           |   |-- LocaleGate.tsx      # detects language, redirects unprefixed URLs
+|           |   |-- LocaleGate.tsx      # detects language, redirects unprefixed URLs, sets the tab title
+|           |   |-- page-meta.json      # each page's title, description, preview image and noindex, in every language
+|           |   |-- pageMeta.ts         # the tab title for a path
 |           |   |-- LocaleContext.tsx
 |           |   |-- LocalizedLink.tsx
 |           |   |-- ReviewLink.tsx      # the header's link to review, with the review emblem

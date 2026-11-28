@@ -1,0 +1,214 @@
+{
+	"pages": [
+		{
+			"path": "/",
+			"copy": "home"
+		},
+		{
+			"path": "/review",
+			"copy": "review"
+		},
+		{
+			"path": "/review/play",
+			"copy": "review",
+			"noindex": true
+		},
+		{
+			"path": "/review/map",
+			"copy": "review",
+			"noindex": true
+		},
+		{
+			"path": "/daily",
+			"copy": "daily"
+		},
+		{
+			"path": "/daily/play",
+			"copy": "daily",
+			"noindex": true
+		},
+		{
+			"path": "/multiplayer",
+			"copy": "multiplayer"
+		},
+		{
+			"path": "/multiplayer/room/:code",
+			"copy": "room",
+			"noindex": true
+		},
+		{
+			"path": "/multiplayer/host/:code",
+			"copy": "multiplayer",
+			"noindex": true
+		},
+		{
+			"path": "/singleplayer/locate",
+			"copy": "locate"
+		},
+		{
+			"path": "/singleplayer/locate/play",
+			"copy": "locate",
+			"noindex": true
+		},
+		{
+			"path": "/singleplayer/name-it",
+			"copy": "nameIt"
+		},
+		{
+			"path": "/singleplayer/name-it/play",
+			"copy": "nameIt",
+			"noindex": true
+		},
+		{
+			"path": "/singleplayer/recall-sprint",
+			"copy": "recallSprint"
+		},
+		{
+			"path": "/singleplayer/recall-sprint/play",
+			"copy": "recallSprint",
+			"noindex": true
+		},
+		{
+			"path": "/singleplayer/routes",
+			"copy": "routes"
+		},
+		{
+			"path": "/singleplayer/routes/play",
+			"copy": "routes",
+			"noindex": true
+		}
+	],
+	"copy": {
+		"home": {
+			"en": {
+				"title": "GeoRally: Learn the World Map. Geography Game & Map Quiz",
+				"description": "Find, name and connect all 195 countries on a detailed world map. Play the daily route, review a few countries a day, or host a live class quiz. Free, no account."
+			},
+			"ru": {
+				"title": "GeoRally: выучи карту мира. Игра и викторина по географии",
+				"description": "Находи, называй и соединяй все 195 стран на подробной карте мира. Маршрут дня, повторение по нескольку стран в день и живые викторины для класса. Бесплатно, без регистрации."
+			},
+			"uz": {
+				"title": "GeoRally: dunyo xaritasini o'rganing. Geografiya o'yini va viktorina",
+				"description": "Barcha 195 davlatni batafsil dunyo xaritasida toping, nomlang va bog'lang. Kunlik marshrut, har kuni bir nechta davlatni takrorlash va sinf uchun jonli viktorinalar. Bepul, ro'yxatdan o'tmasdan."
+			}
+		},
+		"review": {
+			"image": "review",
+			"en": {
+				"title": "Review the World Map with Spaced Repetition | GeoRally",
+				"description": "A few countries a day, each back right before you’d forget it. Scheduled with FSRS, the method modern Anki uses, and graded by the game, not by you. Free, no account."
+			},
+			"ru": {
+				"title": "Карта мира с интервальными повторениями | GeoRally",
+				"description": "По нескольку стран в день, и каждая возвращается прямо перед тем, как начнёт забываться. Расписание строит FSRS, метод современного Anki, а ответы оценивает сама игра. Бесплатно, без регистрации."
+			},
+			"uz": {
+				"title": "Dunyo xaritasini oraliqli takrorlash | GeoRally",
+				"description": "Har kuni bir nechta davlat, har biri esdan chiqishidan oldin qaytadi. Jadvalni zamonaviy Anki ishlatadigan FSRS usuli tuzadi, javoblarni esa o'yin o'zi baholaydi. Bepul, ro'yxatdan o'tmasdan."
+			}
+		},
+		"daily": {
+			"en": {
+				"title": "Daily Route: A New Geography Puzzle Every Day | GeoRally",
+				"description": "Get from one country to another by naming the countries in between. Everyone plays the same route each day, so share your result and keep your streak going."
+			},
+			"ru": {
+				"title": "Маршрут дня: новая головоломка по географии каждый день | GeoRally",
+				"description": "Доберись от одной страны до другой, называя страны между ними. Маршрут дня у всех один, так что делись результатом и не прерывай серию."
+			},
+			"uz": {
+				"title": "Kunlik marshrut: har kuni yangi geografik jumboq | GeoRally",
+				"description": "Oradagi davlatlarni aytib, bir davlatdan boshqasiga yeting. Kunlik marshrut hamma uchun bir xil: natijangizni ulashing va seriyani uzmang."
+			}
+		},
+		"multiplayer": {
+			"image": "multiplayer",
+			"en": {
+				"title": "Live World Map Quiz for Your Class or Friends | GeoRally",
+				"description": "Host a room and share the code. Up to 40 players find the same country on their own screens, and faster answers score more. No accounts."
+			},
+			"ru": {
+				"title": "Викторина по карте мира для класса и друзей | GeoRally",
+				"description": "Создай комнату и поделись кодом. До 40 игроков ищут одну и ту же страну на своих экранах, а за быстрые ответы дают больше очков. Без регистрации."
+			},
+			"uz": {
+				"title": "Sinf va do'stlar uchun dunyo xaritasi viktorinasi | GeoRally",
+				"description": "Xona oching va kodni ulashing. 40 tagacha o'yinchi bir xil davlatni o'z ekranida qidiradi, tezroq javob ko'proq ochko beradi. Akkauntsiz."
+			}
+		},
+		"room": {
+			"en": {
+				"title": "Join a GeoRally Room",
+				"description": "You’re invited to a live world map quiz. Enter your name and play from any phone, tablet or laptop. No account needed."
+			},
+			"ru": {
+				"title": "Приглашение в комнату GeoRally",
+				"description": "Тебя пригласили в живую викторину по карте мира. Введи имя и играй с телефона, планшета или ноутбука. Регистрация не нужна."
+			},
+			"uz": {
+				"title": "GeoRally xonasiga taklif",
+				"description": "Sizni dunyo xaritasi bo'yicha jonli viktorinaga taklif qilishdi. Ismingizni kiriting va telefon, planshet yoki noutbukdan o'ynang. Ro'yxatdan o'tish shart emas."
+			}
+		},
+		"locate": {
+			"en": {
+				"title": "Find It: World Map Quiz with All 195 Countries | GeoRally",
+				"description": "Tap the named country on a detailed world map, flat or as a globe. The smallest countries get rings, so Vatican City is as easy to tap as Russia."
+			},
+			"ru": {
+				"title": "Найди: викторина по карте мира, все 195 стран | GeoRally",
+				"description": "Нажми на названную страну на подробной карте мира, плоской или в виде глобуса. Самые маленькие страны обведены кольцом, поэтому попасть в Ватикан так же легко, как в Россию."
+			},
+			"uz": {
+				"title": "Top: barcha 195 davlat bo'yicha xarita viktorinasi | GeoRally",
+				"description": "Nomi aytilgan davlatni dunyoning batafsil xaritasida bosing: tekis yoki globus ko'rinishida. Eng kichik davlatlar halqa bilan belgilangan, shuning uchun Vatikanni bosish Rossiyani bosishdek oson."
+			}
+		},
+		"nameIt": {
+			"image": "name-it",
+			"en": {
+				"title": "Name It: Name Countries by Their Shape | GeoRally",
+				"description": "A country lights up on the map with no labels or hints. Type its name or say it out loud; small typos are fine."
+			},
+			"ru": {
+				"title": "Назови: узнай страну по очертаниям | GeoRally",
+				"description": "На карте подсвечена страна, без подписей и подсказок. Напиши название или скажи его вслух, небольшие опечатки не страшны."
+			},
+			"uz": {
+				"title": "Nomini ayt: davlatni shaklidan taning | GeoRally",
+				"description": "Xaritada davlat yozuv va maslahatlarsiz belgilanadi. Nomini yozing yoki ovoz chiqarib ayting, kichik imlo xatolari kechiriladi."
+			}
+		},
+		"recallSprint": {
+			"image": "recall-sprint",
+			"en": {
+				"title": "Recall Sprint: Name Every Country You Can | GeoRally",
+				"description": "Name as many countries of a region as you can before time runs out, several in one breath. Whatever you forget waits on the map at the end."
+			},
+			"ru": {
+				"title": "Спринт: назови все страны, какие вспомнишь | GeoRally",
+				"description": "Называй как можно больше стран региона, пока не вышло время, по несколько на одном дыхании. Всё, что забудешь, будет ждать на карте в конце."
+			},
+			"uz": {
+				"title": "Sprint: eslagan barcha davlatlaringizni ayting | GeoRally",
+				"description": "Vaqt tugaguncha mintaqadagi iloji boricha ko'p davlatni ayting, bir nafasda bir nechtasini. Unutganlaringiz oxirida xaritada kutib turadi."
+			}
+		},
+		"routes": {
+			"image": "routes",
+			"en": {
+				"title": "Routes: Connect Two Countries Through Their Neighbours | GeoRally",
+				"description": "Get from one country to another by naming the countries in between, typed or out loud, and match the shortest route."
+			},
+			"ru": {
+				"title": "Маршруты: соедини две страны через соседей | GeoRally",
+				"description": "Доберись от одной страны до другой, называя страны между ними текстом или голосом, и уложись в кратчайший маршрут."
+			},
+			"uz": {
+				"title": "Marshrutlar: ikki davlatni qo'shnilari orqali bog'lang | GeoRally",
+				"description": "Oradagi davlatlarni yozib yoki ovoz bilan aytib, bir davlatdan boshqasiga ortiqcha qadamsiz yeting."
+			}
+		}
+	}
+}

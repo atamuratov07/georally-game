@@ -1,4 +1,3 @@
-import { playableCountryPool } from '@georally/country-catalog'
 import type { MasteryLevel } from '@georally/mastery'
 import { Check } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -69,9 +68,7 @@ const OFFER_STEP = REVIEWS.length
 
 const CAMERA = cameraFor([-11, 35, 33, 62], { top: 120, bottom: 90, side: 24 })
 const SHAPES = new Map(DEMO_COUNTRIES.map(country => [country.id, country.d]))
-const EUROPE_TOTAL = Object.values(playableCountryPool.countriesById).filter(
-	country => country.continent === 'europe',
-).length
+const EUROPE_TOTAL = 44
 const COUNT_TEXT = outlinedText(5, 4)
 const HATCH_SIZE = 12 / CAMERA.k
 const POP = { type: 'spring', stiffness: 500, damping: 20 } as const

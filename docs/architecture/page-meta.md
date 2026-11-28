@@ -1,0 +1,10 @@
+# Page titles and link previews
+
+Link previews (Reddit, Telegram, X, WhatsApp) and search engines read a page's `<head>` without running JavaScript, so every page that can be shared has its own HTML with its own title, description and preview image.
+
+- **One source.** `apps/web/src/app/page-meta.json` lists the pages (`/review`, `/daily`, `/multiplayer`, each mode's setup page, their `play` pages and the room link `/multiplayer/room/:code`) and their copy in every language. A page points at a copy entry, so a `play` page shares its setup page's text.
+- **Build.** `vite/pages.ts` takes each built locale shell, swaps the home title, description, URLs and preview image for the page's, and writes `pages/<lang>/<path>.html`. It fails the build when the home copy in the JSON no longer matches the locale HTML, or when copy contains `&`, `<`, `>` or `"`. It also writes `sitemap.xml` from the same list, with every language as an alternate.
+- **Serving.** nginx tries `pages/<lang><path>.html` before the locale shell, maps any room or host code to `pages/<lang>/multiplayer/room.html` or `host.html`, and redirects a trailing slash to the path without it. A path without its own page gets the locale shell, whose canonical URL is the home page.
+- **Indexing.** `play` pages, the review map, and room and host links are `noindex`. They aren't blocked in `robots.txt`, because X's preview bot obeys it and room links are meant to be shared. A room link has no canonical URL or `og:url`, since those would drop the code from the link a preview opens.
+- **Images.** 1200×630 captures of the home page's sections in each language, in `public/og/<image>-<lang>.png`: Name It, Recall Sprint, Routes, Review and Multiplayer. Pages without a section of their own (Find It, the daily route, room links) use the home page's `og-<lang>.png`.
+- **Tab title.** The service worker answers every navigation with the locale shell, and the app changes pages without reloading, so `LocaleGate` sets `document.title` from the same JSON on every route change.

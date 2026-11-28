@@ -49,6 +49,8 @@ georally-game/
 |       |-- sw/
 |       |   `-- sw.ts                   # service worker: precache, locale shells, tile and glyph caches, see pwa.md
 |       |-- vite/
+|       |   |-- pages.ts                # writes pages/<lang>/<path>.html and sitemap.xml from page-meta.json,
+|       |   |                           # see page-meta.md
 |       |   |-- precompress.ts          # writes a .gz next to every compressible build output
 |       |   `-- regionMap.ts            # serves virtual:region-map: region outlines projected at bundle time,
 |       |                               # together and each continent alone
@@ -58,7 +60,7 @@ georally-game/
 |       |   |-- manifest.webmanifest
 |       |   |-- icon-*.png, apple-touch-icon.png, favicon-*.png
 |       |   |-- robots.txt
-|       |   |-- sitemap.xml
+|       |   |-- og-<lang>.png, og/      # link preview images: the home page's, and one per page and language
 |       |   |-- flags/                  # one SVG per country, written by pnpm build:flags
 |       |   `-- map/                    # checked-in vector tiles and fonts
 |       `-- src/
@@ -66,12 +68,15 @@ georally-game/
 |           |   |-- main.tsx            # React root + router
 |           |   |-- App.tsx
 |           |   |-- routes.tsx          # route table
-|           |   |-- HomePage.tsx        # mode chooser
-|           |   |-- landing/            # home page pieces: hero globe, mode showcases and their demos
+|           |   |-- HomePage.tsx        # landing page: hero, Today, mode showcases, Play together, FAQ
+|           |   |-- landing/            # home page pieces: hero globe, Today section, mode showcases and their demos,
+|           |   |                       # PlayTogether (room modes and the join form), HomeFaq
 |           |   |                       # (a fixed 720x540 replica of the desktop game built from the
 |           |   |                       # real widgets and scaled to fit; country names copied from the
 |           |   |                       # catalog in demoNames.ts so the home page doesn't load it)
-|           |   |-- LocaleGate.tsx      # detects language, redirects unprefixed URLs
+|           |   |-- LocaleGate.tsx      # detects language, redirects unprefixed URLs, sets the tab title
+|           |   |-- page-meta.json      # each page's title, description, preview image and noindex, in every language
+|           |   |-- pageMeta.ts         # the tab title for a path
 |           |   |-- LocaleContext.tsx
 |           |   |-- LocalizedLink.tsx
 |           |   |-- ReviewLink.tsx      # the header's link to review, with the review emblem
@@ -132,6 +137,7 @@ georally-game/
 |           |   `-- widgets/
 |           |       |-- CountryInfoCard.tsx
 |           |       |-- SettingToggleGroup.tsx # a setting's label over a SegmentedControl
+|           |       |-- faq/FaqSection.tsx # titled questions as <details>, coloured by the parent
 |           |       `-- region-map/
 |           |           |-- ContinentMap.tsx  # continents drawn from virtual:region-map, as toggles
 |           |           |-- continents.ts     # the options and colours
@@ -157,7 +163,7 @@ georally-game/
 |           |   |-- bridge/reportCasualOutcomes.ts # a casual game's rounds in, an offer out; the one module
 |           |   |                         # singleplayer-game may import (lazily)
 |           |   |-- home/                 # MasteryHomePage, useToday, TodayPanel, ScopeForm, ScopePicker,
-|           |   |                         # PaceSetting, SkillSwitches, MapPreview
+|           |   |                         # PaceSetting, SkillSwitches, MapPreview, ReviewFaq
 |           |   |-- session/
 |           |   |   |-- MasterySessionPage.tsx # header, the current card, the summary
 |           |   |   |-- useMasterySession.ts   # loads the plan, saves each answer

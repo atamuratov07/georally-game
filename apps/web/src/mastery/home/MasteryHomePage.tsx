@@ -10,6 +10,7 @@ import { ReviewEmblem } from '../shared/ReviewEmblem'
 import { ReviewUnavailable } from '../shared/ReviewUnavailable'
 import { MapPreview } from './MapPreview'
 import { PaceSetting } from './PaceSetting'
+import { ReviewFaq } from './ReviewFaq'
 import { SkillSwitches } from './SkillSwitches'
 import { ScopeForm } from './ScopeForm'
 import { TodayPanel } from './TodayPanel'
@@ -74,6 +75,7 @@ export default function MasteryHomePage() {
 				{plan === null ? (
 					<ScopeForm
 						title={t('review.whereToStart')}
+						description={t('review.intro')}
 						submitLabel={t('review.start')}
 						wholeWorld
 						primary
@@ -98,6 +100,7 @@ export default function MasteryHomePage() {
 					</>
 				)}
 			</Card>
+			<ReviewFaq />
 		</PageShell>
 	)
 }

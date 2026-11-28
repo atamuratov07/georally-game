@@ -4,6 +4,7 @@ import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import fs from 'fs'
 import { resolve } from 'path'
+import { pages } from './vite/pages'
 import { precompress } from './vite/precompress'
 import { regionMap } from './vite/regionMap'
 
@@ -77,9 +78,10 @@ export default defineConfig({
 					'flags/*.svg',
 					'map/tiles/{0,1,2,3,4}/**/*.pbf',
 				],
-				globIgnores: ['assets/rubik-{arabic,hebrew}-*'],
+				globIgnores: ['assets/rubik-{arabic,hebrew}-*', 'pages/**'],
 			},
 		}),
+		pages(),
 		precompress(),
 	],
 	base: '/',

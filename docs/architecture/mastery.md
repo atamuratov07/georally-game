@@ -146,9 +146,9 @@ A Find It or Name It game reports its rounds to review when it finishes, so a co
 
 **Home** (`MasteryHomePage`)
 
-One card, in one of two forms:
+One card, in one of two forms, followed by the questions (`ReviewFaq` on the shared `FaqSection`): how review works, self-grading, the levels, the pace and where progress is kept. The answers name the levels and paces by their translated labels, so they never drift from the UI.
 
-- **First run** (`ScopeForm`): "Where do you start?" with the continent map (`ScopePicker` on the shared `ContinentMap`), a "Whole world" toggle, the pace and Start. Start stays disabled until something is picked; it saves the first scope and opens the session.
+- **First run** (`ScopeForm`): "Where do you start?" with one line on what review does, then the continent map (`ScopePicker` on the shared `ContinentMap`), a "Whole world" toggle, the pace and Start. Start stays disabled until something is picked; it saves the first scope and opens the session.
 - **Later:**
    - **Today** (`TodayPanel`): the due and new counts, the pace and Start. When nothing is left, "Done for today" with how many cards are due tomorrow, and no pace: a change would only show in tomorrow's plan.
    - **The map preview** (`MapPreview`): the whole world on `MasteryMap`, with "My map" and the known count of all playable countries, linking to the map page.

@@ -10,6 +10,7 @@ const translations = {
 		remove: 'Remove',
 		home: 'Home',
 		retry: 'Try again',
+		faq: 'Questions',
 		weekday: {
 			mon: 'Monday',
 			tue: 'Tuesday',
@@ -60,7 +61,7 @@ const translations = {
 		contactPlaceholder: 'If you want a reply',
 		send: 'Send',
 		sentTitle: 'Thank you!',
-		sentText: 'Your message is on its way to us.',
+		sentText: 'Your message is on its way to me.',
 		close: 'Close',
 		reportProblem: 'Report a problem',
 		errors: {
@@ -74,67 +75,76 @@ const translations = {
 		neutral: 'It was okay',
 		positive: 'Loved it',
 		thanks: 'Thanks!',
-		tellMore: 'Tell us more',
+		tellMore: 'Tell me more',
 	},
 	landing: {
 		today: {
 			riskTitle: 'Keep your streak alive',
-			riskText: 'Solve today’s route or review a few cards',
+			riskText: 'Solve today’s route or review a few countries',
 			firstTitle: 'Day one done!',
 			doneTitle: 'Another day in a row!',
 			doneText: 'Come back tomorrow to keep it going',
 			startTitle: 'Start a streak today',
-			startText: 'Solve the daily route or review a few cards',
+			startText: 'Solve today’s route or review a few countries',
 			thisWeek: 'This week',
-			reviewInvite: 'Remember every country, a few cards a day',
+			reviewInvite: 'Remember every country, a few a day',
 		},
-		heroTitle: 'Find every country <hl>on the map</hl>',
+		heroTitle: 'Learn the world map',
 		heroText:
-			'A fast, visual geography game. Practice on your own or run a live map quiz with your class.',
+			'Find, name and connect all 195 countries, on your own or live with your class.',
+		trust: {
+			free: 'Free',
+			noAccount: 'No account',
+			noAds: 'No ads',
+		},
 		playSolo: 'Play solo',
 		playTogether: 'Play together',
-		previewCountry: 'Japan',
-		modesTitle: 'Two ways to play',
 		nameIt: {
-			eyebrow: 'Just say it',
-			title: 'Name every country <hl>by its shape</hl>',
+			title: 'Name every country by its shape',
+			text: 'No labels or hints. Type the name or say it; small typos are fine.',
 			cta: 'Try it',
 		},
 		recallSprint: {
-			eyebrow: 'New mode',
-			title: 'Fill the map <hl>from memory</hl>',
-			text: 'Name countries several in one breath. Whatever you forget waits on the map when time is up.',
+			title: 'Fill the map from memory',
+			text: 'Say several countries in one breath. Whatever you forget waits on the map when time is up.',
 			cta: 'Start a sprint',
 		},
 		routes: {
-			eyebrow: 'Know the neighbours',
-			title: 'Find the shortest way <hl>between any two countries</hl>',
+			title: 'Find the shortest way between any two countries',
 			text: 'Name the countries in between, typed or out loud, and match the shortest route.',
 			cta: 'Plan a route',
 		},
-		solo: {
-			title: 'Solo game',
-			text: 'Train at your own pace, in four modes.',
-			point1: 'Find it: spot the named country on the map',
-			point2: 'Name it: say or type the highlighted country',
-			point3: 'Recall sprint: name a whole region from memory',
-			point4: 'Routes: link two countries through the ones in between',
+		review: {
+			title: 'Keep every country you learn',
+			text: 'Each country comes back right before you’d forget it, and the game grades your answers for you. Countries you miss in {{findIt}} or {{nameIt}} can join your review.',
+			cta: 'Start reviewing',
 		},
-		multiplayer: {
-			title: 'Live multiplayer',
-			text: 'Host a room and play in real time with a class or friends.',
-			point1: 'Players join with a 6-character code',
-			point2: 'Classroom mode for teachers',
-			point3: 'Live leaderboard',
+		together: {
+			title: 'Play live with your class or friends',
+			text: 'Share a code. Everyone finds the same country on their own screen, and faster answers score more. Up to 40 players.',
 		},
-		stepsTitle: 'Run a live game in a minute',
-		step1Title: 'Create a room',
-		step1Text: 'Choose classroom or group mode.',
-		step2Title: 'Share the code',
-		step2Text: 'Players join from any device. No accounts needed.',
-		step3Title: 'Play on the map',
-		step3Text:
-			'Everyone looks for the same country. Faster correct answers score more.',
+		faq: {
+			different: {
+				q: 'How is GeoRally different from Seterra, Travle or Anki?',
+				a: 'Think Seterra, JetPunk, Travle, Anki and Kahoot in one app, all on one detailed world map you can spin as a globe. And they feed each other: whatever you miss in a game comes back in your daily review.',
+			},
+			progress: {
+				q: 'Where is my progress saved?',
+				a: 'In this browser, on this device. On iPhone and iPad, Safari can clear it after a week without a visit; adding GeoRally to your Home Screen prevents that.',
+			},
+			countries: {
+				q: 'Which countries are included?',
+				a: 'The 193 UN members plus Vatican City and Palestine. Kosovo, Taiwan and Western Sahara aren’t in the game.',
+			},
+			app: {
+				q: 'Is there an app?',
+				a: 'Add GeoRally to your Home Screen, or install it from Chrome, and it opens like an app. Solo games and review then work without internet.',
+			},
+			feedback: {
+				q: 'Found a wrong border or a bug?',
+				a: 'Use {{feedback}} at the top of the page. It comes straight to me.',
+			},
+		},
 	},
 	game: {
 		difficulty: {
@@ -365,6 +375,7 @@ const translations = {
 		start: 'Start',
 		add: 'Add',
 		whereToStart: 'Where do you start?',
+		intro: 'A few countries a day, each right before you’d forget it.',
 		whereNext: 'Where next?',
 		toReview: 'to review',
 		newCards: 'new',
@@ -412,6 +423,28 @@ const translations = {
 			notNow: 'Not now',
 			added: 'Added to your review',
 			failed: 'Couldn’t add them to your review',
+		},
+		faq: {
+			spacing: {
+				q: 'How does review work?',
+				a: 'Each right answer sends a country further out: a day, a few days, weeks, then months. A wrong one brings it back within minutes. It’s scheduled with FSRS, the method modern Anki uses.',
+			},
+			grading: {
+				q: 'Do I rate my answers?',
+				a: 'No. The game judges each answer itself: whether it was right, how quick it was, and whether you missed first.',
+			},
+			levels: {
+				q: 'What do the levels mean?',
+				a: '{{learning}}: new, or missed and being relearned. {{familiar}}: you know it for now. {{mastered}}: you’d still know it in three weeks. {{fading}}, shown striped: its review is overdue and it’s slipping.',
+			},
+			pace: {
+				q: 'What’s the pace?',
+				a: 'How many new countries you get a day: {{relaxed}} 5, {{steady}} 8, {{intense}} 12. Skip a day and nothing is lost; the countries wait for you.',
+			},
+			storage: {
+				q: 'How is my progress stored?',
+				a: 'It lives in this browser. Private windows don’t keep it, and clearing site data erases it. On iPhone and iPad, add GeoRally to your Home Screen so Safari doesn’t clear it.',
+			},
 		},
 	},
 	multiplayer: {

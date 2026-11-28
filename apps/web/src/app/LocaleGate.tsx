@@ -9,6 +9,7 @@ import {
 	toLocaleSegment,
 } from '../shared/i18n/locale-segment'
 import { LocaleProvider } from './LocaleContext'
+import { pageTitle } from './pageMeta'
 
 const KNOWN_PATTERNS = appRoutes.map(route => '/' + (route.path ?? ''))
 
@@ -69,6 +70,10 @@ function LocalizedRoutes({
 			void i18n.changeLanguage(locale)
 		}
 	}, [locale, i18n])
+
+	useEffect(() => {
+		document.title = pageTitle(segment, rest.pathname)
+	}, [segment, rest.pathname])
 
 	const routerElement = useRoutes(
 		[

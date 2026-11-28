@@ -27,7 +27,7 @@ graph LR
 ## Caching
 
 - **Precache.** The build manifest (`globPatterns` in `vite.config.ts`) covers:
-   - every HTML entry, including the three locale shells;
+   - every HTML entry, including the three locale shells, but not the per-page copies under `pages/`, which only link previews and crawlers need (see [`page-meta.md`](page-meta.md));
    - `/assets/**`;
    - the app icons and favicons;
    - every flag (195 files, about 1 MB gzipped);

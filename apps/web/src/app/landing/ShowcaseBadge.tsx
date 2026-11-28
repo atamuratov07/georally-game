@@ -6,6 +6,7 @@ const TONES = {
 	coral: 'border-coral-600 bg-coral-500 [--edge:var(--color-coral-700)]',
 	grass: 'border-grass-600 bg-grass-500 [--edge:var(--color-grass-700)]',
 	grape: 'border-grape-600 bg-grape-500 [--edge:var(--color-grape-700)]',
+	lagoon: 'border-lagoon-600 bg-lagoon-500 [--edge:var(--color-lagoon-700)]',
 } as const
 
 export type ShowcaseTone = keyof typeof TONES

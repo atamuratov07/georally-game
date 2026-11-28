@@ -15,7 +15,8 @@ import { useNearViewport } from './useNearViewport'
 
 interface ModeShowcaseProps {
 	id: string
-	copyKey: 'nameIt' | 'recallSprint' | 'routes'
+	copyKey: 'nameIt' | 'recallSprint' | 'routes' | 'review'
+	textValues?: Record<string, string>
 	eyebrow: string
 	to: string
 	Demo: LazyExoticComponent<ComponentType<{ active: boolean }>>
@@ -36,6 +37,7 @@ function DemoPlaceholder() {
 export function ModeShowcase({
 	id,
 	copyKey,
+	textValues,
 	eyebrow,
 	to,
 	Demo,
@@ -66,7 +68,7 @@ export function ModeShowcase({
 					{t(`landing.${copyKey}.title`)}
 				</h2>
 				<p className='max-w-xl text-lg font-medium text-on-sky-soft sm:text-xl'>
-					{t(`landing.${copyKey}.text`)}
+					{t(`landing.${copyKey}.text`, textValues)}
 				</p>
 				<Button asChild size='lg' variant={accent} className='mt-2'>
 					<LocalizedLink to={to}>

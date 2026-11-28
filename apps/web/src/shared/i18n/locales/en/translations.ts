@@ -114,6 +114,11 @@ const translations = {
 			text: 'Name the countries in between, typed or out loud, and match the shortest route.',
 			cta: 'Plan a route',
 		},
+		review: {
+			title: 'Keep every country you learn',
+			text: 'Each country comes back right before you’d forget it, and the game grades your answers for you. Countries you miss in {{findIt}} or {{nameIt}} can join your review.',
+			cta: 'Start reviewing',
+		},
 		together: {
 			title: 'Play live with your class or friends',
 			text: 'Share a code. Everyone finds the same country on their own screen, and faster answers score more. Up to 40 players.',

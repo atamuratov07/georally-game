@@ -22,7 +22,7 @@ export const MASTERY_FILL: Readonly<Record<MasteryLevel, string>> = {
 	familiar: '#82d95c',
 	mastered: '#3fa625',
 }
-const UNSEEN_FILL = '#e4e8ee'
+export const UNSEEN_FILL = '#e4e8ee'
 
 export const RING_COLORS: Readonly<Record<MasteryLevel, string>> = {
 	learning: '#82d95c',

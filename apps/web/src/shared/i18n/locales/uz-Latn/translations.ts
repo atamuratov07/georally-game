@@ -119,6 +119,11 @@ const translations = {
 			text: 'Oradagi davlatlarni yozib yoki ovoz bilan ayting va ortiqcha qadamsiz yeting.',
 			cta: 'Marshrut tuzish',
 		},
+		review: {
+			title: "O'rgangan davlatlaringizni unutmang",
+			text: "Har bir davlat esdan chiqishidan oldin qaytadi, javoblaringizni esa o'yin o'zi baholaydi. «{{findIt}}» yoki «{{nameIt}}»da xato qilgan davlatlarni takrorlashga qo'shish mumkin.",
+			cta: 'Takrorlashni boshlash',
+		},
 		together: {
 			title: "Sinfingiz yoki do'stlaringiz bilan jonli o'ynang",
 			text: "Kodni ulashing. Hamma bir xil davlatni o'z ekranida qidiradi, tezroq javob ko'proq ball beradi. 40 tagacha o'yinchi.",

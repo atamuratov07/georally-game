@@ -1,6 +1,7 @@
 import { Speech } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
+import { masteryPaths } from '@/mastery/paths'
 import { AppHeader, SkyBackground } from '@/shared/layout'
 import { AppUpdateNotice } from '@/shared/pwa'
 import { Button } from '@/shared/ui'
@@ -15,6 +16,7 @@ const HeroGlobe = lazy(() => import('./landing/HeroGlobe'))
 const NameItDemo = lazy(() => import('./landing/NameItDemo'))
 const SprintDemo = lazy(() => import('./landing/SprintDemo'))
 const RoutesDemo = lazy(() => import('./landing/RoutesDemo'))
+const ReviewDemo = lazy(() => import('./landing/ReviewDemo'))
 const TodaySection = lazy(() => import('./landing/TodaySection'))
 
 const TRUST = ['free', 'noAccount', 'noAds'] as const
@@ -86,7 +88,7 @@ export default function HomePage() {
 							eyebrow={t('singleplayer.modes.nameIt.title')}
 							to={singleplayerPaths('name-it').setup}
 							Demo={NameItDemo}
-							demoSide='left'
+							demoSide='right'
 							accent='ocean'
 							badgeIcon={
 								<Speech
@@ -102,7 +104,7 @@ export default function HomePage() {
 							eyebrow={t('singleplayer.modes.recallSprint.title')}
 							to={singleplayerPaths('recall-sprint').setup}
 							Demo={SprintDemo}
-							demoSide='right'
+							demoSide='left'
 							accent='coral'
 						/>
 						<ModeShowcase
@@ -111,8 +113,21 @@ export default function HomePage() {
 							eyebrow={t('singleplayer.modes.routes.title')}
 							to={singleplayerPaths('routes').setup}
 							Demo={RoutesDemo}
-							demoSide='left'
+							demoSide='right'
 							accent='grass'
+						/>
+						<ModeShowcase
+							id='review'
+							copyKey='review'
+							textValues={{
+								findIt: t('singleplayer.modes.locate.title'),
+								nameIt: t('singleplayer.modes.nameIt.title'),
+							}}
+							eyebrow={t('review.title')}
+							to={masteryPaths.home}
+							Demo={ReviewDemo}
+							demoSide='left'
+							accent='lagoon'
 						/>
 
 						<PlayTogether />

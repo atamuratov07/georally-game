@@ -133,7 +133,7 @@ georally-game/
 |           |   `-- widgets/
 |           |       |-- CountryInfoCard.tsx
 |           |       |-- SettingToggleGroup.tsx # a setting's label over a SegmentedControl
-|           |       |-- faq/FaqList.tsx   # questions as <details>, coloured by the parent
+|           |       |-- faq/FaqSection.tsx # titled questions as <details>, coloured by the parent
 |           |       `-- region-map/
 |           |           |-- ContinentMap.tsx  # continents drawn from virtual:region-map, as toggles
 |           |           |-- continents.ts     # the options and colours
@@ -159,7 +159,7 @@ georally-game/
 |           |   |-- bridge/reportCasualOutcomes.ts # a casual game's rounds in, an offer out; the one module
 |           |   |                         # singleplayer-game may import (lazily)
 |           |   |-- home/                 # MasteryHomePage, useToday, TodayPanel, ScopeForm, ScopePicker,
-|           |   |                         # PaceSetting, SkillSwitches, MapPreview
+|           |   |                         # PaceSetting, SkillSwitches, MapPreview, ReviewFaq
 |           |   |-- session/
 |           |   |   |-- MasterySessionPage.tsx # header, the current card, the summary
 |           |   |   |-- useMasterySession.ts   # loads the plan, saves each answer

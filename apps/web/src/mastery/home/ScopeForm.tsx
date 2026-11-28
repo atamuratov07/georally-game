@@ -15,6 +15,7 @@ const NONE_ADDED: ReadonlySet<GameContinent> = new Set()
 
 interface ScopeFormProps {
 	title: string
+	description?: string
 	submitLabel: string
 	added?: ReadonlySet<GameContinent>
 	wholeWorld?: boolean
@@ -25,6 +26,7 @@ interface ScopeFormProps {
 
 export function ScopeForm({
 	title,
+	description,
 	submitLabel,
 	added = NONE_ADDED,
 	wholeWorld = false,
@@ -56,12 +58,16 @@ export function ScopeForm({
 	return (
 		<div className='flex flex-col gap-8'>
 			<div className='flex flex-col items-center gap-4'>
-				<h2
-					id={titleId}
-					className='text-center text-2xl font-black tracking-tight'
-				>
-					{title}
-				</h2>
+				<div className='flex flex-col items-center gap-1.5 text-center'>
+					<h2 id={titleId} className='text-2xl font-black tracking-tight'>
+						{title}
+					</h2>
+					{description ? (
+						<p className='max-w-sm font-semibold text-balance text-muted'>
+							{description}
+						</p>
+					) : null}
+				</div>
 				<ScopePicker
 					labelledBy={titleId}
 					added={added}

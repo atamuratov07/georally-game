@@ -10,6 +10,7 @@ const translations = {
 		remove: 'Remove',
 		home: 'Home',
 		retry: 'Try again',
+		faq: 'Questions',
 		weekday: {
 			mon: 'Monday',
 			tue: 'Tuesday',
@@ -118,7 +119,6 @@ const translations = {
 			text: 'Share a code. Everyone finds the same country on their own screen, and faster answers score more. Up to 40 players.',
 		},
 		faq: {
-			title: 'Questions',
 			different: {
 				q: 'How is GeoRally different from Seterra, Travle or Anki?',
 				a: 'Think Seterra, JetPunk, Travle, Anki and Kahoot in one app, all on one detailed world map you can spin as a globe. And they feed each other: whatever you miss in a game comes back in your daily review.',
@@ -370,6 +370,7 @@ const translations = {
 		start: 'Start',
 		add: 'Add',
 		whereToStart: 'Where do you start?',
+		intro: 'A few countries a day, each right before you’d forget it.',
 		whereNext: 'Where next?',
 		toReview: 'to review',
 		newCards: 'new',
@@ -417,6 +418,28 @@ const translations = {
 			notNow: 'Not now',
 			added: 'Added to your review',
 			failed: 'Couldn’t add them to your review',
+		},
+		faq: {
+			spacing: {
+				q: 'How does review work?',
+				a: 'Each right answer sends a country further out: a day, a few days, weeks, then months. A wrong one brings it back within minutes. It’s scheduled with FSRS, the method modern Anki uses.',
+			},
+			grading: {
+				q: 'Do I rate my answers?',
+				a: 'No. The game judges each answer itself: whether it was right, how quick it was, and whether you missed first.',
+			},
+			levels: {
+				q: 'What do the levels mean?',
+				a: '{{learning}}: new, or missed and being relearned. {{familiar}}: you know it for now. {{mastered}}: you’d still know it in three weeks. {{fading}}, shown striped: its review is overdue and it’s slipping.',
+			},
+			pace: {
+				q: 'What’s the pace?',
+				a: 'How many new countries you get a day: {{relaxed}} 5, {{steady}} 8, {{intense}} 12. Skip a day and nothing is lost; the countries wait for you.',
+			},
+			storage: {
+				q: 'How is my progress stored?',
+				a: 'It lives in this browser. Private windows don’t keep it, and clearing site data erases it. On iPhone and iPad, add GeoRally to your Home Screen so Safari doesn’t clear it.',
+			},
 		},
 	},
 	multiplayer: {

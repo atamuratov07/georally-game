@@ -10,6 +10,7 @@ const translations = {
 		remove: 'Olib tashlash',
 		home: 'Bosh sahifa',
 		retry: 'Qayta urinish',
+		faq: 'Savollar',
 		weekday: {
 			mon: 'Dushanba',
 			tue: 'Seshanba',
@@ -123,7 +124,6 @@ const translations = {
 			text: "Kodni ulashing. Hamma bir xil davlatni o'z ekranida qidiradi, tezroq javob ko'proq ball beradi. 40 tagacha o'yinchi.",
 		},
 		faq: {
-			title: 'Savollar',
 			different: {
 				q: "GeoRally Seterra, Travle yoki Anki'dan nimasi bilan farq qiladi?",
 				a: "Seterra, JetPunk, Travle, Anki va Kahoot bitta ilovada jamlangandek, hammasi globus kabi aylantirsa bo'ladigan bitta batafsil dunyo xaritasida. Rejimlar o'zaro bog'langan: o'yinda topolmagan davlatlaringiz kunlik takrorlashda qaytadi.",
@@ -375,6 +375,7 @@ const translations = {
 		start: 'Boshlash',
 		add: 'Qoʻshish',
 		whereToStart: 'Qayerdan boshlaysiz?',
+		intro: 'Har kuni bir nechta davlat, har biri esdan chiqishidan oldin qaytadi.',
 		whereNext: 'Keyingisi qayer?',
 		toReview: 'takrorlash',
 		newCards: 'yangi',
@@ -424,6 +425,28 @@ const translations = {
 			notNow: 'Hozir emas',
 			added: 'Takrorlashga qoʻshildi',
 			failed: 'Takrorlashga qoʻshib boʻlmadi',
+		},
+		faq: {
+			spacing: {
+				q: 'Takrorlash qanday ishlaydi?',
+				a: "Har bir to'g'ri javob davlatni uzoqroqqa suradi: bir kun, bir necha kun, haftalar, keyin oylar. Xato javob uni bir necha daqiqada qaytaradi. Jadvalni FSRS tuzadi, bu zamonaviy Anki ishlatadigan usul.",
+			},
+			grading: {
+				q: "Javoblarimni o'zim baholashim kerakmi?",
+				a: "Yo'q. O'yin har bir javobni o'zi baholaydi: to'g'rimi, qanchalik tez va undan oldin xato bo'lganmi.",
+			},
+			levels: {
+				q: 'Darajalar nimani anglatadi?',
+				a: "«{{learning}}»: yangi yoki xato qilingan davlat. «{{familiar}}»: hozircha eslaysiz. «{{mastered}}»: uch haftadan keyin ham eslaysiz. «{{fading}}» (chiziqli): takrorlash muddati o'tgan, davlat unutila boshlagan.",
+			},
+			pace: {
+				q: "Sur'at nima?",
+				a: "Kuniga nechta yangi davlat olishingiz: «{{relaxed}}» 5, «{{steady}}» 8, «{{intense}}» 12. Bir kun o'tkazib yuborsangiz, hech narsa yo'qolmaydi, davlatlar sizni kutadi.",
+			},
+			storage: {
+				q: 'Natijalarim qanday saqlanadi?',
+				a: "Ular shu brauzerda saqlanadi. Maxfiy oynalar ularni saqlamaydi, sayt ma'lumotlarini tozalash esa o'chirib yuboradi. iPhone va iPad'da Safari o'chirmasligi uchun GeoRally'ni bosh ekranga qo'shing.",
+			},
 		},
 	},
 	multiplayer: {

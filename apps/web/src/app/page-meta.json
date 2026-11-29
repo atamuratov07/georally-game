@@ -90,7 +90,7 @@
 			},
 			"uz": {
 				"title": "GeoRally: dunyo xaritasini o'rganing. Geografiya o'yini va viktorina",
-				"description": "Barcha 195 davlatni batafsil dunyo xaritasida toping, nomlang va bog'lang. Kunlik marshrut, har kuni bir nechta davlatni takrorlash va sinf uchun jonli viktorinalar. Bepul, ro'yxatdan o'tmasdan."
+				"description": "Dunyo xaritasidagi 195 davlatning hammasini topishni va nomini aytishni mashq qiling. Har kuni yangi marshrut chiqadi, sinf bilan jonli viktorina ham o'tkazsa bo'ladi. Bepul."
 			}
 		},
 		"review": {
@@ -104,8 +104,8 @@
 				"description": "По нескольку стран в день, и каждая возвращается прямо перед тем, как начнёт забываться. Расписание строит FSRS, метод современного Anki, а ответы оценивает сама игра. Бесплатно, без регистрации."
 			},
 			"uz": {
-				"title": "Dunyo xaritasini oraliqli takrorlash | GeoRally",
-				"description": "Har kuni bir nechta davlat, har biri esdan chiqishidan oldin qaytadi. Jadvalni zamonaviy Anki ishlatadigan FSRS usuli tuzadi, javoblarni esa o'yin o'zi baholaydi. Bepul, ro'yxatdan o'tmasdan."
+				"title": "Dunyo xaritasini oraliqli takrorlash usulida yodlang | GeoRally",
+				"description": "Kuniga bir nechta davlat, har biri unutay deganingizda qaytadi. Jadval Anki ham ishlatadigan FSRS usulida tuziladi, javoblarni o'yinning o'zi baholaydi. Bepul."
 			}
 		},
 		"daily": {
@@ -119,7 +119,7 @@
 			},
 			"uz": {
 				"title": "Kunlik marshrut: har kuni yangi geografik jumboq | GeoRally",
-				"description": "Oradagi davlatlarni aytib, bir davlatdan boshqasiga yeting. Kunlik marshrut hamma uchun bir xil: natijangizni ulashing va seriyani uzmang."
+				"description": "Yo'ldagi davlatlarni aytib, bir davlatdan boshqasiga yetib boring. Marshrut har kuni hamma uchun bir xil: natijangizni do'stlaringizga yuboring va seriyani uzmang."
 			}
 		},
 		"multiplayer": {
@@ -133,8 +133,8 @@
 				"description": "Создай комнату и поделись кодом. До 40 игроков ищут одну и ту же страну на своих экранах, а за быстрые ответы дают больше очков. Без регистрации."
 			},
 			"uz": {
-				"title": "Sinf va do'stlar uchun dunyo xaritasi viktorinasi | GeoRally",
-				"description": "Xona oching va kodni ulashing. 40 tagacha o'yinchi bir xil davlatni o'z ekranida qidiradi, tezroq javob ko'proq ochko beradi. Akkauntsiz."
+				"title": "Sinf va do'stlar bilan jonli xarita viktorinasi | GeoRally",
+				"description": "Xona oching va kodni tarqating. 40 kishigacha bitta davlatni o'z ekranida izlaydi, kim tezroq topsa, ko'proq ochko oladi. Ro'yxatdan o'tish shart emas."
 			}
 		},
 		"room": {
@@ -147,8 +147,8 @@
 				"description": "Тебя пригласили в живую викторину по карте мира. Введи имя и играй с телефона, планшета или ноутбука. Регистрация не нужна."
 			},
 			"uz": {
-				"title": "GeoRally xonasiga taklif",
-				"description": "Sizni dunyo xaritasi bo'yicha jonli viktorinaga taklif qilishdi. Ismingizni kiriting va telefon, planshet yoki noutbukdan o'ynang. Ro'yxatdan o'tish shart emas."
+				"title": "Sizni GeoRally xonasiga taklif qilishdi",
+				"description": "Dunyo xaritasi bo'yicha jonli viktorinaga marhamat. Ismingizni kiriting va istalgan qurilmadan o'ynang. Ro'yxatdan o'tish shart emas."
 			}
 		},
 		"locate": {
@@ -161,8 +161,8 @@
 				"description": "Нажми на названную страну на подробной карте мира, плоской или в виде глобуса. Самые маленькие страны обведены кольцом, поэтому попасть в Ватикан так же легко, как в Россию."
 			},
 			"uz": {
-				"title": "Top: barcha 195 davlat bo'yicha xarita viktorinasi | GeoRally",
-				"description": "Nomi aytilgan davlatni dunyoning batafsil xaritasida bosing: tekis yoki globus ko'rinishida. Eng kichik davlatlar halqa bilan belgilangan, shuning uchun Vatikanni bosish Rossiyani bosishdek oson."
+				"title": "Topish: 195 davlatning barchasi bilan xarita viktorinasi | GeoRally",
+				"description": "Nomi chiqqan davlatni batafsil dunyo xaritasida yoki globusda topib bosing. Mitti davlatlar halqa bilan belgilangan, shuning uchun Vatikanni bosish ham Rossiyani bosishdek oson."
 			}
 		},
 		"nameIt": {
@@ -176,8 +176,8 @@
 				"description": "На карте подсвечена страна, без подписей и подсказок. Напиши название или скажи его вслух, небольшие опечатки не страшны."
 			},
 			"uz": {
-				"title": "Nomini ayt: davlatni shaklidan taning | GeoRally",
-				"description": "Xaritada davlat yozuv va maslahatlarsiz belgilanadi. Nomini yozing yoki ovoz chiqarib ayting, kichik imlo xatolari kechiriladi."
+				"title": "Nomlash: davlatlarni shaklidan tanib oling | GeoRally",
+				"description": "Xaritada bir davlat yonadi, unda hech qanday yozuv yoki ishora yo'q. Nomini yozing yoki ovoz chiqarib ayting, mayda imlo xatolariga e'tibor berilmaydi."
 			}
 		},
 		"recallSprint": {
@@ -191,8 +191,8 @@
 				"description": "Называй как можно больше стран региона, пока не вышло время, по несколько на одном дыхании. Всё, что забудешь, будет ждать на карте в конце."
 			},
 			"uz": {
-				"title": "Sprint: eslagan barcha davlatlaringizni ayting | GeoRally",
-				"description": "Vaqt tugaguncha mintaqadagi iloji boricha ko'p davlatni ayting, bir nafasda bir nechtasini. Unutganlaringiz oxirida xaritada kutib turadi."
+				"title": "Sprint: esingizdagi barcha davlatlarni ayting | GeoRally",
+				"description": "Vaqt tugaguncha hududdagi iloji boricha ko'p davlatni ayting, bir yo'la bir nechtasini aytsangiz ham bo'ladi. Oxirida esingizdan chiqqanlarini xaritada ko'rasiz."
 			}
 		},
 		"routes": {
@@ -207,7 +207,7 @@
 			},
 			"uz": {
 				"title": "Marshrutlar: ikki davlatni qo'shnilari orqali bog'lang | GeoRally",
-				"description": "Oradagi davlatlarni yozib yoki ovoz bilan aytib, bir davlatdan boshqasiga ortiqcha qadamsiz yeting."
+				"description": "Yo'ldagi davlatlarni yozib yoki ovoz chiqarib ayting va bir davlatdan boshqasiga ortiqcha qadamsiz yeting."
 			}
 		}
 	}

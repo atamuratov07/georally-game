@@ -3,8 +3,12 @@ import type { FinishedState, IdleState, Progress } from '../rounds'
 
 export type { GamePhase } from '../rounds'
 
+export const LOCATE_PROMPTS = ['name', 'flag', 'capital'] as const
+export type LocatePrompt = (typeof LOCATE_PROMPTS)[number]
+
 export interface GameConfig extends GameQuestionSetConfig {
 	attemptsPerQuestion: number
+	prompt: LocatePrompt
 }
 
 export const DEFAULT_GAME_CONFIG: GameConfig = {
@@ -12,6 +16,7 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
 	attemptsPerQuestion: 3,
 	difficulty: 'easy',
 	regions: [],
+	prompt: 'name',
 }
 
 export interface GameSession {

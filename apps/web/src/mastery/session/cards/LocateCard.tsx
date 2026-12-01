@@ -22,6 +22,7 @@ const ROUND_CONFIG: GameConfig = {
 	attemptsPerQuestion: 1,
 	difficulty: 'easy',
 	regions: [],
+	prompt: 'name',
 }
 
 const PLAYABLE_IDS: ReadonlySet<string> = new Set(

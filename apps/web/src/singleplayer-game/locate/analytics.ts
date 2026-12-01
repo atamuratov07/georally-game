@@ -26,6 +26,7 @@ const HANDLERS: RoundEventHandlers<GameState> = {
 			regions: state.config.regions,
 			questionCount: state.config.questionCount,
 			attemptsPerQuestion: state.config.attemptsPerQuestion,
+			prompt: state.config.prompt,
 			isRetry,
 		})
 	},

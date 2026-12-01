@@ -172,7 +172,11 @@ const translations = {
 			'south-america': 'Janubiy Amerika',
 			oceania: 'Okeaniya',
 		},
-		find: 'Toping',
+		find: {
+			name: 'Toping',
+			flag: "Qaysi davlat bayrog'i?",
+			capital: 'Poytaxtni toping',
+		},
 		question: 'Savol',
 		loading: "O'yin yuklanmoqda",
 		loadingMap: 'Xarita yuklanmoqda',
@@ -191,6 +195,12 @@ const translations = {
 		countryFallback: 'Davlat',
 	},
 	settings: {
+		prompt: 'Savol turi',
+		prompts: {
+			name: 'Nomi',
+			flag: "Bayrog'i",
+			capital: 'Poytaxti',
+		},
 		questions: 'Savollar soni',
 		attempts: 'Urinishlar soni',
 		region: 'Hudud',
@@ -215,7 +225,8 @@ const translations = {
 			label: "O'yin rejimi",
 			locate: {
 				title: 'Topish',
-				description: '<hl>Nomi chiqqan davlatni</hl> xaritadan toping.',
+				description:
+					"Davlatni <hl>nomi, bayrog'i yoki poytaxti</hl> bo'yicha xaritadan toping.",
 			},
 			nameIt: {
 				title: 'Nomlash',

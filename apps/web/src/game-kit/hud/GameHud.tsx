@@ -8,8 +8,9 @@ interface GameHudProps {
 	current: number
 	total: number
 	completed: number
-	targetName: string
+	targetName?: string
 	targetFlagUrl?: string
+	targetFlagAlt?: string
 	start?: ReactNode
 	end?: ReactNode
 	className?: string
@@ -21,6 +22,7 @@ export function GameHud({
 	completed,
 	targetName,
 	targetFlagUrl,
+	targetFlagAlt = '',
 	start,
 	end,
 	className,
@@ -47,25 +49,30 @@ export function GameHud({
 							{current}/{total}
 						</p>
 						<h1
-							key={targetName}
+							key={targetName ?? targetFlagUrl}
 							aria-live='polite'
 							className='flex min-h-[1.25em] max-w-full min-w-0 animate-pop-in items-center justify-center gap-2 text-center text-xl leading-tight font-black tracking-tight max-sm:col-span-3 max-sm:row-start-2 sm:text-3xl'
 						>
-							<span
-								data-hud-part='name'
-								className='text-fit min-w-0 truncate [--fit-width:calc(100vw_-_78px)] sm:[--fit-width:calc(min(100vw,64rem)_-_330px)]'
-								style={
-									{ '--chars': targetName.length } as CSSProperties
-								}
-							>
-								{targetName}
-							</span>
+							{targetName ? (
+								<span
+									data-hud-part='name'
+									className='text-fit min-w-0 truncate [--fit-width:calc(100vw_-_78px)] sm:[--fit-width:calc(min(100vw,64rem)_-_330px)]'
+									style={
+										{ '--chars': targetName.length } as CSSProperties
+									}
+								>
+									{targetName}
+								</span>
+							) : null}
 							{targetFlagUrl ? (
 								<FlagImage
 									data-hud-part='flag'
 									src={targetFlagUrl}
-									alt=''
-									className='aspect-[auto_3/2] h-5 w-auto shrink-0 rounded-[4px] shadow-[0_0_0_2px_rgb(255_255_255/0.25)] sm:h-6'
+									alt={targetFlagAlt}
+									className={cn(
+										'aspect-[auto_3/2] w-auto shrink-0 rounded-[4px] shadow-[0_0_0_2px_rgb(255_255_255/0.25)]',
+										targetName ? 'h-5 sm:h-6' : 'h-8 sm:h-9',
+									)}
 								/>
 							) : null}
 						</h1>

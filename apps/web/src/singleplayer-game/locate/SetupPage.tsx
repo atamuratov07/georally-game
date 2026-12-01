@@ -1,5 +1,6 @@
 import {
 	createIdleState,
+	LOCATE_PROMPTS,
 	type GameConfig,
 } from '@georally/game-domain/singleplayer/locate'
 import { useEffect, useState } from 'react'
@@ -98,7 +99,11 @@ export default function SetupPage() {
 						current: saved.index + 1,
 						total: saved.questionIds.length,
 					})}
-					details={`${getRegionsLabel(t, saved.config.regions)} · ${getDifficultyLabel(t, saved.config.difficulty)}`}
+					details={[
+						t(`settings.prompts.${saved.config.prompt}`),
+						getRegionsLabel(t, saved.config.regions),
+						getDifficultyLabel(t, saved.config.difficulty),
+					].join(' · ')}
 					progress={{
 						done:
 							saved.phase === 'revealed' ? saved.index + 1 : saved.index,
@@ -122,6 +127,15 @@ export default function SetupPage() {
 				onStart={handleStart}
 				onPrefetch={prefetchGame}
 			>
+				<SettingToggleGroup
+					label={t('settings.prompt')}
+					value={config.prompt}
+					options={LOCATE_PROMPTS.map(prompt => ({
+						value: prompt,
+						label: t(`settings.prompts.${prompt}`),
+					}))}
+					onChange={prompt => update({ prompt })}
+				/>
 				<RegionPicker
 					label={t('settings.region')}
 					value={config.regions}

@@ -44,6 +44,7 @@ export function trackSingleplayerGameStart(params: {
 	regions: readonly string[]
 	questionCount: number
 	attemptsPerQuestion?: number
+	prompt?: string
 	timeLimitSeconds?: number
 	isRetry: boolean
 }): void {
@@ -53,6 +54,7 @@ export function trackSingleplayerGameStart(params: {
 		scope: scopeParam(params.regions),
 		question_count: params.questionCount,
 		attempts_per_question: params.attemptsPerQuestion,
+		prompt: params.prompt,
 		time_limit_s: params.timeLimitSeconds,
 		is_retry: params.isRetry ? 1 : 0,
 	})

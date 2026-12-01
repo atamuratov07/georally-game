@@ -161,7 +161,11 @@ const translations = {
 			'south-america': 'Южная Америка',
 			oceania: 'Океания',
 		},
-		find: 'Найди',
+		find: {
+			name: 'Найди',
+			flag: 'Чей флаг?',
+			capital: 'Найди столицу',
+		},
 		question: 'Вопрос',
 		loading: 'Загружаем игру',
 		loadingMap: 'Загружаем карту',
@@ -187,6 +191,12 @@ const translations = {
 		region: 'Регион',
 		clearRegions: 'Сбросить',
 		regionsHint: 'Можно выбрать несколько',
+		prompt: 'Тип вопроса',
+		prompts: {
+			name: 'Название',
+			flag: 'Флаг',
+			capital: 'Столица',
+		},
 		difficulty: 'Сложность',
 		timer: 'Таймер',
 		timerOff: 'Нет',
@@ -206,7 +216,8 @@ const translations = {
 			label: 'Режим игры',
 			locate: {
 				title: 'Найди',
-				description: 'Найдите <hl>названную страну</hl> на карте.',
+				description:
+					'Найдите страну на карте по <hl>названию, флагу или столице</hl>.',
 			},
 			nameIt: {
 				title: 'Назови',

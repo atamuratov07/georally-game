@@ -161,7 +161,11 @@ const translations = {
 			'south-america': 'South America',
 			oceania: 'Oceania',
 		},
-		find: 'Find',
+		find: {
+			name: 'Find',
+			flag: 'Whose flag?',
+			capital: 'Find the capital',
+		},
 		question: 'Question',
 		loading: 'Loading the game',
 		loadingMap: 'Loading the map',
@@ -180,6 +184,12 @@ const translations = {
 		countryFallback: 'Country',
 	},
 	settings: {
+		prompt: 'Find by',
+		prompts: {
+			name: 'Name',
+			flag: 'Flag',
+			capital: 'Capital',
+		},
 		questions: 'Questions',
 		attempts: 'Attempts',
 		region: 'Region',
@@ -204,7 +214,8 @@ const translations = {
 			label: 'Game mode',
 			locate: {
 				title: 'Find it',
-				description: 'Find the <hl>named country</hl> on the map.',
+				description:
+					'Find the country on the map by its <hl>name, flag or capital</hl>.',
 			},
 			nameIt: {
 				title: 'Name it',

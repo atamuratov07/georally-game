@@ -1,5 +1,6 @@
 import {
 	DEFAULT_GAME_CONFIG,
+	LOCATE_PROMPTS,
 	type GameConfig,
 } from '@georally/game-domain/singleplayer/locate'
 import { isGameRegions } from '@georally/game-domain'
@@ -8,6 +9,7 @@ import {
 	isOption,
 	readDifficulty,
 	readNumberOption,
+	readTextOption,
 	setRegions,
 	readGameRegions,
 } from '../shared/setupParams'
@@ -26,12 +28,14 @@ export function isGameConfig(value: unknown): value is GameConfig {
 		isOption(config.questionCount, QUESTION_COUNT_OPTIONS) &&
 		isOption(config.attemptsPerQuestion, ATTEMPTS_PER_QUESTION_OPTIONS) &&
 		isDifficulty(config.difficulty) &&
-		isGameRegions(config.regions)
+		isGameRegions(config.regions) &&
+		isOption(config.prompt, LOCATE_PROMPTS)
 	)
 }
 
 export function toSearchParams(config: GameConfig): URLSearchParams {
 	const params = new URLSearchParams({
+		prompt: config.prompt,
 		questionCount: String(config.questionCount),
 		attempts: String(config.attemptsPerQuestion),
 		difficulty: config.difficulty,
@@ -55,9 +59,15 @@ export function readSetupConfig(searchParams: URLSearchParams): GameConfig {
 		),
 		difficulty: readDifficulty(searchParams, DEFAULT_GAME_CONFIG.difficulty),
 		regions: readGameRegions(searchParams),
+		prompt: readTextOption(
+			searchParams,
+			'prompt',
+			LOCATE_PROMPTS,
+			DEFAULT_GAME_CONFIG.prompt,
+		),
 	}
 }
 
 export function bestKey(config: GameConfig): string {
-	return `locate:${regionsKey(config.regions)}:${config.difficulty}:${config.questionCount}:${config.attemptsPerQuestion}`
+	return `locate:${config.prompt}:${regionsKey(config.regions)}:${config.difficulty}:${config.questionCount}:${config.attemptsPerQuestion}`
 }

@@ -19,7 +19,6 @@ import { useTranslation } from 'react-i18next'
 import { ScoreBanner } from '@/game-kit/hud/ScoreBanner'
 import { Button } from '@/shared/ui'
 import { useCurrentLocale } from '../../app/LocaleContext'
-import { getCountryName } from '../../shared/i18n'
 import { PickCountryMap } from '../../shared/map/PickCountryMap'
 import type {
 	MapHighlightTone,
@@ -31,6 +30,7 @@ import { Hearts } from './components/Hearts'
 import { RoundIntro } from './components/RoundIntro'
 import { RoundPanel } from './components/RoundPanel'
 import type { RoundInfo } from './components/RoundSplash'
+import { roundCue } from './roundCue'
 import './round-transitions.css'
 import { useRoundStages } from './useRoundStages'
 
@@ -77,8 +77,8 @@ export function GameScreen({
 			questionIndex + (state.phase === 'revealed' ? 1 : 0),
 			questionCount,
 		),
-		name: targetInfo ? getCountryName(targetInfo, language) : '',
-		flagUrl: targetInfo?.flagUrl,
+		prompt: state.config.prompt,
+		...(targetInfo && roundCue(state.config.prompt, targetInfo, language)),
 	}
 
 	const { stage, handleMapReady, handleNext } = useRoundStages({

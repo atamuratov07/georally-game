@@ -59,6 +59,9 @@ export function GameHeader({
 			completed={round.completed}
 			targetName={round.name}
 			targetFlagUrl={round.flagUrl}
+			targetFlagAlt={
+				round.prompt === 'flag' ? t('game.find.flag') : undefined
+			}
 			start={<LeaveButton mode='locate' tone='dark' />}
 			end={<TimerChip seconds={elapsed} label={t('game.elapsed')} />}
 		/>

@@ -15,6 +15,7 @@ export { getAttemptsLeft, getOutcome, getWrongPicks } from './selectors'
 export { prepareGameSession } from './session'
 export {
 	DEFAULT_GAME_CONFIG,
+	LOCATE_PROMPTS,
 	type AnsweringGameState,
 	type FinishedGameState,
 	type GameAction,
@@ -23,6 +24,7 @@ export {
 	type GameSession,
 	type GameState,
 	type IdleGameState,
+	type LocatePrompt,
 	type RevealedGameState,
 	type RoundOutcome,
 	type StartedGameState,

@@ -21,6 +21,7 @@ export function prepareGameSession(
 			attemptsPerQuestion: config.attemptsPerQuestion,
 			difficulty: config.difficulty,
 			regions: config.regions,
+			prompt: config.prompt,
 		},
 		questionIds: questionSet.value.questionIds,
 	})

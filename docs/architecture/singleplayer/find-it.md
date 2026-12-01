@@ -1,10 +1,23 @@
 # Find It
 
-The player finds the named country on the map. The code calls the mode `locate`. The shared flow, saving and round shape are in [`../singleplayer.md`](../singleplayer.md).
+The player finds a country on the map from its name, flag or capital. The code calls the mode `locate`. The shared flow, saving and round shape are in [`../singleplayer.md`](../singleplayer.md).
 
 ## Engine
 
 `PICK` answers. A wrong pick is recorded on the round (`wrongPicks`); the round ends as `outOfAttempts` once `attemptsPerQuestion` wrong picks are used. A correct pick scores `50 + 50 × (time left of a 30 s window)`, minus 10 per wrong pick, never below 0, so a correct answer is always worth at least 30 with the default three attempts.
+
+## Prompts
+
+The game's `prompt` (`LOCATE_PROMPTS`) sets what each round shows. The engine never reads it; `roundCue` picks the cue and `RoundSplash` the verb.
+
+- **`name`**: the country's name with its flag. The flag doesn't help find the country, and it makes flags familiar before a flag game. A name-only prompt would differ only by a hidden picture, so there is none.
+- **`flag`**: the flag alone, larger in the splash and the header. In the header it carries the verb ("Whose flag?") as its alt text, so the heading isn't empty for a screen reader.
+- **`capital`**: the capital alone. Its flag would give the country away.
+
+The reveal card shows the name, flag and capital whatever the prompt.
+
+- **Only `name` feeds review.** `locateOutcome` reports a round as the `locate` skill only under the name prompt: a miss under the flag or capital prompts doesn't say whether the flag, the capital or the place was unknown.
+- **The prompt is a setting like the others:** in the setup link (`prompt=`), the personal best key and `sp_game_start` (`prompt`, which must be registered as a custom dimension in GA4).
 
 ## In the browser
 

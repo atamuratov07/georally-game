@@ -6,7 +6,7 @@ Singleplayer is fully local in the browser. It does not connect to the server.
 
 Each mode has its own doc for its rules, engine and browser behaviour:
 
-- [Find It](singleplayer/find-it.md): find the named country on the map.
+- [Find It](singleplayer/find-it.md): find a country on the map from its name, flag or capital.
 - [Name It](singleplayer/name-it.md): name the highlighted country.
 - [Recall Sprint](singleplayer/recall-sprint.md): name a whole region from memory.
 - [Routes](singleplayer/routes.md): connect two countries through the ones between them.
@@ -41,7 +41,7 @@ graph TD
 
 A best is kept per mode and settings in `georally.singleplayer.bests` (`singleplayer-game/shared/personalBests.ts`), and never expires.
 
-- **The key** (each mode's `bestKey`) is the mode, regions, difficulty and the mode's own settings: question count and attempts for Find It, question count and time for Name It, length for Recall Sprint.
+- **The key** (each mode's `bestKey`) is the mode, regions, difficulty and the mode's own settings: the prompt, question count and attempts for Find It, question count and time for Name It, length for Recall Sprint.
 - **The value** is the score for Find It and Name It, and the countries named for Recall Sprint. Routes has none: each puzzle has its own par, so there is no running number to beat.
 - **The game hook records the best; screens only read it.** `useStoredGame` takes the mode's `best` (key, value and finish time) and records it in a layout effect, before the results paint. The results count a stored best with the game's finish time as set by this game, so reloading the results gives the same verdict.
 - **Shown** on the setup card for the current settings, and on the results as "New best!" with the previous best, or as the best to beat. A first game sets a best without the badge.
@@ -70,7 +70,7 @@ A game survives a refresh: the stored game is the only source of a game in progr
 
 ## Engines
 
-Each mode has its own pure reducer in `packages/game-domain/src/singleplayer/`: `locate/` (find the named country on the map), `name-it/` (name the highlighted country), `recall-sprint/` and `routes/`. Neither reads the clock: every action carries `now`.
+Each mode has its own pure reducer in `packages/game-domain/src/singleplayer/`: `locate/` (find a country on the map), `name-it/` (name the highlighted country), `recall-sprint/` and `routes/`. Neither reads the clock: every action carries `now`.
 
 Find It and Name It share one round-based shape, defined in `singleplayer/rounds.ts`, together with the selectors that only read it:
 

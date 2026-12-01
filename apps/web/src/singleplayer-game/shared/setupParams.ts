@@ -13,11 +13,24 @@ export const DIFFICULTY_OPTIONS: Array<{ value: GameDifficulty }> = [
 ]
 
 export function isDifficulty(value: unknown): value is GameDifficulty {
-	return GAME_DIFFICULTIES.includes(value as GameDifficulty)
+	return isOption(value, GAME_DIFFICULTIES)
 }
 
-export function isOption(value: unknown, options: readonly number[]): boolean {
-	return options.includes(value as number)
+export function isOption<T extends string | number>(
+	value: unknown,
+	options: readonly T[],
+): value is T {
+	return options.includes(value as T)
+}
+
+export function readTextOption<T extends string>(
+	searchParams: URLSearchParams,
+	key: string,
+	options: readonly T[],
+	fallback: T,
+): T {
+	const value = searchParams.get(key)
+	return isOption(value, options) ? value : fallback
 }
 
 export function readNumberOption(
@@ -35,8 +48,12 @@ export function readDifficulty(
 	searchParams: URLSearchParams,
 	fallback: GameDifficulty,
 ): GameDifficulty {
-	const value = searchParams.get('difficulty')
-	return isDifficulty(value) ? value : fallback
+	return readTextOption(
+		searchParams,
+		'difficulty',
+		GAME_DIFFICULTIES,
+		fallback,
+	)
 }
 
 /** `scope=` is from links made before several regions could be picked. */

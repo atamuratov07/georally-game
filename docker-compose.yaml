@@ -23,25 +23,19 @@ services:
          context: .
          dockerfile: apps/web/Dockerfile
       restart: unless-stopped
-      ports:
-         - '80:80'
-         - '443:443'
-      volumes:
-         - ./data/certbot/conf:/etc/letsencrypt:ro
-         - ./data/certbot/www:/var/www/certbot
       depends_on:
          - server
+      networks:
+         default:
+         edge:
+            aliases:
+               - georally-web
       logging:
          driver: json-file
          options:
             max-size: 10m
             max-file: '5'
 
-   certbot:
-      image: certbot/certbot:latest
-      restart: unless-stopped
-      volumes:
-         - ./data/certbot/conf:/etc/letsencrypt
-         - ./data/certbot/www:/var/www/certbot
-      entrypoint: >
-         /bin/sh -c "trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;"
+networks:
+   edge:
+      external: true

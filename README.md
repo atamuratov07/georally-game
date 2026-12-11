@@ -48,7 +48,7 @@ GeoRally is a real-time geography quiz game: a player sees a country prompt, fin
 | Monorepo tooling        | pnpm workspaces                                                                                              |
 | Map/data build pipeline | Natural Earth, REST Countries, Wikidata (SPARQL/WDQS), Tippecanoe/tile-join (Dockerized) |
 | Analytics               | Google Analytics 4 (`gtag.js`, custom event tracking)                                                        |
-| Deployment              | Docker Compose (server + nginx + certbot), Let's Encrypt                                                     |
+| Deployment              | Docker Compose (server + nginx) behind a shared Caddy proxy with Let's Encrypt                               |
 
 ## Monorepo layout
 
@@ -66,7 +66,7 @@ georally-game/
 ├── docs/
 │   ├── architecture/      # deep-dive docs, see Architecture below
 │   └── proposals/         # reviewed improvements, not yet implemented
-├── docker-compose.yaml    # server + nginx + certbot, used for the production deploy
+├── docker-compose.yaml    # server + nginx, used for the production deploy
 └── pnpm-workspace.yaml
 ```
 
@@ -191,7 +191,9 @@ Every run passed the correctness checks: each answer was accepted exactly once, 
 
 ## Deployment
 
-Production runs via Docker Compose: a `server` container (the Socket.IO backend), an `nginx` container (built from `apps/web`, serves the static client and reverse-proxies `/socket.io/` (the Socket.IO transport, which carries the `/game` namespace), `/api/`, and `/health` to the server), and a `certbot` container that renews the Let's Encrypt TLS certificate on a loop. See `docker-compose.yaml` and `apps/web/Dockerfile` / `apps/server/Dockerfile`. nginx rate-limits room creation (`POST /api/rooms`) to 10 requests a minute per IP with a burst of 5; room lookups are not limited, because a whole class usually shares one school IP.
+Production runs via Docker Compose: a `server` container (the Socket.IO backend), an `nginx` container (built from `apps/web`, serves the static client and reverse-proxies `/socket.io/` (the Socket.IO transport, which carries the `/game` namespace), `/api/`, and `/health` to the server). See `docker-compose.yaml` and `apps/web/Dockerfile` / `apps/server/Dockerfile`. nginx rate-limits room creation (`POST /api/rooms`) to 10 requests a minute per IP with a burst of 5; room lookups are not limited, because a whole class usually shares one school IP.
+
+The server's other sites share ports 80 and 443, so a separate Caddy project, `vps-edge`, owns them: it gets and renews the certificates, redirects `www` and HTTP to `https://georally.world`, and passes requests to nginx over the external Docker network `edge`, where nginx is named `georally-web`. nginx publishes no port, so it takes the client's address from the `X-Forwarded-For` the edge sets, and the rate limits stay per player. The edge has to be running for the site to be reachable; `docker network create edge` once on a new server.
 
 ```bash
 docker compose up -d --build
